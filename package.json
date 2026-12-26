@@ -1,0 +1,23 @@
+{
+  "name": "powershell-for-all",
+  "version": "1.0.0",
+  "description": "Mobile-first progressive web app for learning PowerShell commands across Beginner, Intermediate, and Advanced levels.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test tests/app.test.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "powershell",
+    "pwa",
+    "nodejs",
+    "learning",
+    "terminal",
+    "cli"
+  ],
+  "license": "MIT"
+}

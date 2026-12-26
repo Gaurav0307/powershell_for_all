@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 380" width="1200" height="380" role="img" aria-label="PowerShell For All banner">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#04152f"/>
+      <stop offset="48%" stop-color="#012456"/>
+      <stop offset="100%" stop-color="#0b1026"/>
+    </linearGradient>
+    <radialGradient id="orb1" cx="18%" cy="15%" r="55%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="orb2" cx="88%" cy="85%" r="50%">
+      <stop offset="0%" stop-color="#8b5cf6" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#8b5cf6" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="orb3" cx="55%" cy="10%" r="40%">
+      <stop offset="0%" stop-color="#10b981" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#10b981" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="titleGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="52%" stop-color="#7dd3fc"/>
+      <stop offset="100%" stop-color="#c4b5fd"/>
+    </linearGradient>
+    <linearGradient id="accentBar" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#10b981"/>
+      <stop offset="50%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#a78bfa"/>
+    </linearGradient>
+    <linearGradient id="iconBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0e4aa8"/>
+      <stop offset="100%" stop-color="#011c45"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(148,163,184,0.08)" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <!-- Base Frame -->
+  <rect width="1200" height="380" rx="24" fill="url(#bg)"/>
+  <rect width="1200" height="380" rx="24" fill="url(#grid)"/>
+  <rect width="1200" height="380" rx="24" fill="url(#orb1)"/>
+  <rect width="1200" height="380" rx="24" fill="url(#orb2)"/>
+  <rect width="1200" height="380" rx="24" fill="url(#orb3)"/>
+  <rect x="2" y="2" width="1196" height="376" rx="22" fill="none" stroke="rgba(125,211,252,0.28)" stroke-width="2"/>
+
+  <!-- Top Rainbow PowerShell Accent Bar -->
+  <rect x="36" y="0" width="1128" height="4" rx="2" fill="url(#accentBar)"/>
+
+  <!-- Left Content -->
+  <g transform="translate(64, 72)">
+    <!-- Emblem -->
+    <rect x="0" y="0" width="68" height="68" rx="18" fill="url(#iconBg)" stroke="rgba(125,211,252,0.48)" stroke-width="2"/>
+    <path d="M18 20 L34 34 L18 48" fill="none" stroke="#7dd3fc" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="38" y1="48" x2="53" y2="48" stroke="#f8fafc" stroke-width="6" stroke-linecap="round"/>
+
+    <!-- Eyebrow Pill -->
+    <g transform="translate(86, 17)">
+      <rect width="268" height="32" rx="16" fill="rgba(56,189,248,0.14)" stroke="rgba(56,189,248,0.42)" stroke-width="1"/>
+      <circle cx="16" cy="16" r="5" fill="#10b981"/>
+      <text x="30" y="21" fill="#bae6fd" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif" font-size="13" font-weight="600" letter-spacing="0.4">Interactive · Offline-Ready PWA</text>
+    </g>
+
+    <!-- Title -->
+    <text x="0" y="132" fill="url(#titleGrad)" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif" font-size="56" font-weight="800" letter-spacing="-1.5">PowerShell For All</text>
+
+    <!-- Subtitle -->
+    <text x="0" y="172" fill="#cbd5e1" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif" font-size="20" font-weight="400">Learn Beginner, Intermediate &amp; Advanced terminal commands</text>
+    <text x="0" y="198" fill="#94a3b8" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif" font-size="17" font-weight="400">with a live Command Builder, Pipeline Visualizer, Lab &amp; Node.js server.</text>
+
+    <!-- Feature Pills -->
+    <g transform="translate(0, 224)" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif" font-size="13" font-weight="700">
+      <rect x="0" y="0" width="118" height="32" rx="10" fill="rgba(16,185,129,0.16)" stroke="rgba(16,185,129,0.48)"/>
+      <text x="59" y="21" text-anchor="middle" fill="#6ee7b7">72 Cmdlets</text>
+
+      <rect x="130" y="0" width="136" height="32" rx="10" fill="rgba(56,189,248,0.16)" stroke="rgba(56,189,248,0.48)"/>
+      <text x="198" y="21" text-anchor="middle" fill="#7dd3fc">234 Examples</text>
+
+      <rect x="278" y="0" width="128" height="32" rx="10" fill="rgba(167,139,250,0.16)" stroke="rgba(167,139,250,0.48)"/>
+      <text x="342" y="21" text-anchor="middle" fill="#c4b5fd">Sandbox Lab</text>
+
+      <rect x="418" y="0" width="114" height="32" rx="10" fill="rgba(245,158,11,0.16)" stroke="rgba(245,158,11,0.48)"/>
+      <text x="475" y="21" text-anchor="middle" fill="#fcd34d">Zero Deps</text>
+    </g>
+  </g>
+
+  <!-- Right Terminal Preview Card -->
+  <g transform="translate(722, 66)">
+    <rect width="416" height="248" rx="16" fill="#031126" stroke="rgba(56,189,248,0.38)" stroke-width="1.5"/>
+    <!-- Chrome -->
+    <rect width="416" height="38" rx="16" fill="#071d42"/>
+    <rect y="22" width="416" height="16" fill="#071d42"/>
+    <circle cx="22" cy="19" r="5.5" fill="#fb7185"/>
+    <circle cx="40" cy="19" r="5.5" fill="#fbbf24"/>
+    <circle cx="58" cy="19" r="5.5" fill="#34d399"/>
+    <text x="78" y="23" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12">pwsh — PowerShell 7.4</text>
+
+    <!-- Terminal Lines -->
+    <g font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12.5">
+      <text x="20" y="68">
+        <tspan fill="#fde047" font-weight="700">PS C:\&gt; </tspan>
+        <tspan fill="#7dd3fc">Get-Process</tspan>
+        <tspan fill="#c4b5fd"> | </tspan>
+        <tspan fill="#7dd3fc">Sort-Object</tspan>
+        <tspan fill="#e2e8f0"> CPU</tspan>
+      </text>
+      <text x="20" y="88" fill="#64748b">          -Descending | Select -First 3</text>
+
+      <text x="20" y="118" fill="#94a3b8">CPU(s)     Id  ProcessName</text>
+      <text x="20" y="135" fill="#475569">------     --  -----------</text>
+      <text x="20" y="155" fill="#6ee7b7">142.85  11240  code</text>
+      <text x="20" y="175" fill="#cbd5e1"> 96.40   8432  chrome</text>
+      <text x="20" y="195" fill="#7dd3fc"> 41.15   5120  pwsh</text>
+
+      <text x="20" y="226">
+        <tspan fill="#fde047" font-weight="700">PS C:\&gt; </tspan>
+        <tspan fill="#86efac">Get-FileHash notes.txt</tspan>
+        <tspan fill="#38bdf8"> █</tspan>
+      </text>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,62 @@
+{
+  "name": "PowerShell For All",
+  "short_name": "PS For All",
+  "description": "Learn PowerShell terminal commands from Beginner to Advanced with full syntax, examples, interactive lab, quizzes, and offline access.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#070d19",
+  "theme_color": "#012456",
+  "lang": "en",
+  "categories": ["education", "developer tools", "utilities"],
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Browse Commands",
+      "short_name": "Commands",
+      "description": "Explore Beginner, Intermediate, and Advanced PowerShell commands",
+      "url": "/#commands",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Interactive Lab",
+      "short_name": "Lab",
+      "description": "Practice PowerShell commands in the simulated terminal",
+      "url": "/#lab",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Cheat Sheet & Quiz",
+      "short_name": "Cheat Sheet",
+      "description": "Review operators, variables, shortcuts, and quizzes",
+      "url": "/#guide",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }]
+    }
+  ]
+}

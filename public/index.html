@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="Learn PowerShell terminal commands from Beginner to Advanced with an interactive Command Builder, Bash/CMD translator, pipeline visualizer, simulated terminal lab, flashcards, quizzes, and offline PWA support." />
+  <meta name="theme-color" content="#012456" id="metaThemeColor" />
+  <meta name="color-scheme" content="dark light" />
+
+  <!-- PWA / Mobile Web App Meta -->
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="/icons/icon.svg" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="/icons/icon-192.png" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="PS For All" />
+
+  <title>PowerShell For All — Learn Beginner to Advanced Commands</title>
+  <link rel="stylesheet" href="/css/styles.css?v=__ASSET_VERSION__" />
+</head>
+<body>
+  <!-- Sticky Top App Bar -->
+  <header class="topbar" role="banner">
+    <div class="topbar-inner">
+      <a href="#learn" class="brand" data-view-link="learn" aria-label="PowerShell For All Home">
+        <span class="brand-mark" aria-hidden="true">PS&gt;</span>
+        <span class="brand-text">
+          <strong>PowerShell</strong>
+          <span>For All</span>
+        </span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary navigation">
+        <button class="nav-link active" data-view="learn" type="button">Learn</button>
+        <button class="nav-link" data-view="commands" type="button">Commands</button>
+        <button class="nav-link" data-view="lab" type="button">Lab</button>
+        <button class="nav-link" data-view="guide" type="button">Guide &amp; Practice</button>
+        <button class="nav-link" data-view="saved" type="button">Progress</button>
+      </nav>
+
+      <div class="topbar-actions">
+        <span class="offline-pill hidden" id="offlineBadge" title="Offline mode active">Offline</span>
+        <button class="palette-trigger" id="openPaletteBtn" type="button" aria-label="Open command palette" title="Quick jump (Ctrl+K)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <span class="palette-trigger-text">Jump…</span>
+          <kbd class="kbd-hint">Ctrl K</kbd>
+        </button>
+        <button class="install-btn" id="installBtn" type="button" aria-label="Install app" title="Install as an offline app">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+          <span>Install</span>
+        </button>
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle color theme" title="Switch light/dark theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main SPA Workspace -->
+  <main class="app-main" id="appMain">
+    <!-- Loading State -->
+    <div id="loadingState" class="loading-shell">
+      <div class="spinner"></div>
+      <p>Loading PowerShell command library…</p>
+    </div>
+
+    <!-- VIEW 1: LEARN (HOME) -->
+    <section class="view" id="view-learn" aria-label="Learning roadmap">
+      <div class="hero-card">
+        <div class="hero-content">
+          <div class="hero-eyebrow">
+            <span class="dot"></span>
+            Interactive · Mobile-First · Offline PWA
+          </div>
+          <h1>Master <span class="gradient-text">PowerShell</span> from first prompt to automation.</h1>
+          <p class="hero-lead">
+            Explore <strong>72 essential cmdlets</strong> with an interactive Command Builder, pipeline visualizer, Bash/CMD translator, real-world recipes, flashcards, quizzes, and a simulated terminal lab.
+          </p>
+          <div class="hero-cta">
+            <button class="btn btn-primary" type="button" data-open-level="beginner">Start Beginner Track</button>
+            <button class="btn btn-secondary" type="button" data-view="lab">Open Practice Lab</button>
+          </div>
+          <div class="hero-progress-wrap">
+            <div class="hero-progress-meta">
+              <span id="heroStreakLabel">Your Mastery Progress</span>
+              <strong id="heroProgressText">0 / 72 learned (0%)</strong>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" id="heroProgressFill" style="width: 0%"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-terminal" aria-label="PowerShell command preview">
+          <div class="term-chrome">
+            <div class="term-dots"><span></span><span></span><span></span></div>
+            <span class="term-title">pwsh — PowerShell 7</span>
+          </div>
+          <div class="term-body" id="heroTerminalBody">
+            <div class="t-line"><span class="t-prompt">PS C:\&gt;</span> <span class="t-cmd">Get-Process</span> <span class="t-pipe">|</span> <span class="t-cmd">Sort-Object</span> CPU -Descending <span class="t-pipe">|</span> <span class="t-cmd">Select-Object</span> -First 3</div>
+            <pre class="t-out">CPU(s)    Id ProcessName
+------    -- -----------
+142.85 11240 code
+ 96.40  8432 chrome
+ 41.15  5120 pwsh</pre>
+            <div class="t-line"><span class="t-prompt">PS C:\&gt;</span> <span class="t-typing" id="heroTyping"></span><span class="t-cursor">▋</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-header">
+        <div>
+          <h2>Choose Your Learning Track</h2>
+          <p>Progress step by step or jump straight into the level you need today.</p>
+        </div>
+        <button class="btn-link" type="button" data-open-level="all">View all 72 commands →</button>
+      </div>
+
+      <div class="track-grid" id="trackGrid"></div>
+
+      <div class="feature-strip">
+        <button class="feature-tile" type="button" data-view="guide" data-guide-tab="translator">
+          <div class="feature-icon sky">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>
+          </div>
+          <div>
+            <h3>Bash / CMD Translator</h3>
+            <p>Coming from Linux or CMD? Instantly translate commands like <code>ls -la</code>, <code>grep</code>, and <code>curl</code>.</p>
+          </div>
+        </button>
+
+        <button class="feature-tile" type="button" data-view="guide" data-guide-tab="recipes">
+          <div class="feature-icon emerald">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><path d="m10 13-2 2 2 2"/><path d="m14 17 2-2-2-2"/></svg>
+          </div>
+          <div>
+            <h3>Real-World Recipes</h3>
+            <p>Copy-ready multi-stage pipelines for logs, cleanup, CSV/JSON reports, and security checks.</p>
+          </div>
+        </button>
+
+        <button class="feature-tile" type="button" data-view="guide" data-guide-tab="flashcards">
+          <div class="feature-icon violet">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="14" x="3" y="5" rx="2"/><path d="M3 10h18"/></svg>
+          </div>
+          <div>
+            <h3>Spaced-Repetition Flashcards</h3>
+            <p>Swipe and flip commands &amp; operators to build long-term terminal recall in minutes a day.</p>
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <!-- VIEW 2: COMMANDS EXPLORER -->
+    <section class="view hidden" id="view-commands" aria-label="PowerShell command library">
+      <div class="view-intro">
+        <div>
+          <h1>Command Reference</h1>
+          <p>Tap any command for the interactive Command Builder, pipeline visualizer, parameters &amp; examples.</p>
+        </div>
+        <span class="result-pill" id="resultCount">72 commands</span>
+      </div>
+
+      <!-- Filter Panel -->
+      <div class="filter-panel">
+        <div class="search-row">
+          <div class="search-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input id="searchInput" type="search" placeholder="Search cmdlet, alias (ls), or Bash/CMD (grep, curl)…" autocomplete="off" spellcheck="false" />
+            <button id="clearSearchBtn" class="clear-search hidden" type="button" aria-label="Clear search">×</button>
+          </div>
+
+          <select id="platformSelect" class="safety-select" aria-label="Filter by platform">
+            <option value="all">All Platforms</option>
+            <option value="cross-platform">Cross-Platform (PS 7+)</option>
+            <option value="windows">Windows Only</option>
+          </select>
+
+          <select id="safetySelect" class="safety-select" aria-label="Filter by safety level">
+            <option value="all">All Safety</option>
+            <option value="safe">Read-Only</option>
+            <option value="modify">Modifies</option>
+            <option value="caution">Caution</option>
+            <option value="destructive">Destructive</option>
+          </select>
+        </div>
+
+        <div class="level-tabs" role="tablist" aria-label="Difficulty level">
+          <button class="level-tab active" data-level="all" role="tab" type="button">All <span class="tab-count" id="countAll">72</span></button>
+          <button class="level-tab" data-level="beginner" role="tab" type="button">Beginner <span class="tab-count" id="countBeginner">24</span></button>
+          <button class="level-tab" data-level="intermediate" role="tab" type="button">Intermediate <span class="tab-count" id="countIntermediate">24</span></button>
+          <button class="level-tab" data-level="advanced" role="tab" type="button">Advanced <span class="tab-count" id="countAdvanced">24</span></button>
+        </div>
+
+        <div class="chip-scroll" id="categoryChips" aria-label="Filter by category"></div>
+      </div>
+
+      <!-- Inline Bash/CMD Translator Match Card -->
+      <div id="searchTranslatorHint" class="translator-inline hidden"></div>
+
+      <div class="command-grid" id="commandGrid"></div>
+
+      <div class="empty-state hidden" id="emptyCommands">
+        <h3>No matching commands found</h3>
+        <p>Try a broader keyword, alias, or reset your active filters.</p>
+        <button class="btn btn-secondary" id="resetFiltersBtn" type="button">Reset Filters</button>
+      </div>
+    </section>
+
+    <!-- VIEW 3: INTERACTIVE LAB -->
+    <section class="view hidden" id="view-lab" aria-label="Interactive PowerShell terminal lab">
+      <div class="view-intro">
+        <div>
+          <h1>Interactive Practice Lab</h1>
+          <p>Run cmdlets, variables (<code>$p = Get-Process</code>), pipelines, and get live Error Coach tips offline.</p>
+        </div>
+        <button class="btn btn-secondary btn-sm" id="resetLabBtn" type="button">Reset Filesystem</button>
+      </div>
+
+      <div class="lab-layout">
+        <aside class="lab-sidebar">
+          <div class="panel-card" style="margin-bottom: 14px;">
+            <div class="panel-head">
+              <h3>Multi-Step Missions</h3>
+              <span class="badge badge-violet" id="missionProgress">0 / 3</span>
+            </div>
+            <div class="challenge-list" id="missionList"></div>
+          </div>
+
+          <div class="panel-card">
+            <div class="panel-head">
+              <h3>Quick Challenges</h3>
+              <span class="badge badge-sky" id="challengeProgress">0 / 9</span>
+            </div>
+            <div class="challenge-list" id="challengeList"></div>
+          </div>
+        </aside>
+
+        <div class="lab-main">
+          <div class="terminal-window" id="labTerminalWindow">
+            <div class="term-chrome">
+              <div class="term-dots"><span></span><span></span><span></span></div>
+              <span class="term-title">PowerShell 7 Practice Sandbox (Offline)</span>
+              <button class="term-action-btn" id="clearTermBtn" type="button">Clear</button>
+            </div>
+            <div class="terminal-output" id="terminalOutput" role="log" aria-live="polite"></div>
+            <form class="terminal-input-row" id="terminalForm" autocomplete="off">
+              <span class="terminal-prompt" id="terminalPrompt">PS C:\Users\Learner&gt;</span>
+              <input id="terminalInput" type="text" spellcheck="false" autocapitalize="off" autocorrect="off" placeholder="Try: $p = Get-Process | Sort-Object CPU -Descending" aria-label="PowerShell command input" />
+              <button type="submit" class="term-run-btn">Run</button>
+            </form>
+          </div>
+
+          <div class="quick-try-bar">
+            <span class="quick-try-label">Quick try:</span>
+            <div class="chip-scroll" id="labQuickChips">
+              <button class="cmd-chip" data-run="Get-ChildItem" type="button">Get-ChildItem</button>
+              <button class="cmd-chip" data-run="$procs = Get-Process" type="button">$procs = Get-Process</button>
+              <button class="cmd-chip" data-run="$procs | Where-Object { $_.CPU -gt 30 }" type="button">Filter CPU &gt; 30</button>
+              <button class="cmd-chip" data-run="Get-Service | Where-Object Status -eq Running" type="button">Running Services</button>
+              <button class="cmd-chip" data-run="Get-Date | Get-Member" type="button">Get-Date | Get-Member</button>
+              <button class="cmd-chip" data-run="ls -la" type="button">Test Error Coach (ls -la)</button>
+              <button class="cmd-chip" data-run="Get-History" type="button">Get-History</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: GUIDE & PRACTICE -->
+    <section class="view hidden" id="view-guide" aria-label="Cheat sheet, translator, recipes, flashcards and quizzes">
+      <div class="view-intro">
+        <div>
+          <h1>Guide &amp; Practice</h1>
+          <p>Cheat sheets, Bash/CMD translator, real-world recipes, spaced-repetition flashcards, and quizzes.</p>
+        </div>
+      </div>
+
+      <div class="subtab-scroll" role="tablist" aria-label="Guide sections">
+        <button class="seg-btn active" data-guide-sub="cheatsheet" type="button">Cheat Sheet</button>
+        <button class="seg-btn" data-guide-sub="translator" type="button">Translator</button>
+        <button class="seg-btn" data-guide-sub="recipes" type="button">Recipes</button>
+        <button class="seg-btn" data-guide-sub="flashcards" type="button">Flashcards</button>
+        <button class="seg-btn" data-guide-sub="quiz" type="button">Quiz</button>
+      </div>
+
+      <div id="guideCheatsheet"></div>
+      <div id="guideTranslator" class="hidden"></div>
+      <div id="guideRecipes" class="hidden"></div>
+      <div id="guideFlashcards" class="hidden"></div>
+      <div id="guideQuiz" class="hidden"></div>
+    </section>
+
+    <!-- VIEW 5: SAVED & PROGRESS -->
+    <section class="view hidden" id="view-saved" aria-label="Bookmarks and learning progress">
+      <div class="view-intro">
+        <div>
+          <h1>Your Progress</h1>
+          <p>Saved locally on your device—export or import JSON to sync across devices.</p>
+        </div>
+        <div class="progress-actions">
+          <button class="btn btn-secondary btn-sm" id="exportProgressBtn" type="button">Export JSON</button>
+          <button class="btn btn-secondary btn-sm" id="importProgressBtn" type="button">Import JSON</button>
+          <input type="file" id="importProgressInput" accept="application/json" class="hidden" />
+          <button class="btn btn-danger-ghost btn-sm" id="resetProgressBtn" type="button">Reset</button>
+        </div>
+      </div>
+
+      <div class="stats-grid" id="statsGrid"></div>
+
+      <div class="panel-card" style="margin-top: 18px;">
+        <div class="panel-head">
+          <h3>XP Badges &amp; Milestones</h3>
+          <span class="badge badge-amber" id="xpBadge">0 XP</span>
+        </div>
+        <div class="badge-grid" id="milestoneBadges"></div>
+      </div>
+
+      <div class="panel-card" style="margin-top: 18px;">
+        <div class="panel-head">
+          <h3>Level Completion</h3>
+        </div>
+        <div class="level-progress-list" id="levelProgressList"></div>
+      </div>
+
+      <div class="panel-card" style="margin-top: 18px;">
+        <div class="panel-head">
+          <h3>Offline &amp; PWA Status</h3>
+          <span class="badge badge-safe" id="pwaStatusBadge">Checking…</span>
+        </div>
+        <div class="pwa-status-grid" id="pwaStatusGrid"></div>
+      </div>
+
+      <div class="panel-card" style="margin-top: 18px;">
+        <div class="panel-head">
+          <h3>Bookmarked Commands</h3>
+          <span class="badge badge-sky" id="bookmarkCount">0</span>
+        </div>
+        <div id="bookmarkedContainer"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Mobile Bottom Navigation Bar -->
+  <nav class="bottom-nav" aria-label="Mobile navigation">
+    <button class="bnav-btn active" data-view="learn" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      <span>Learn</span>
+    </button>
+    <button class="bnav-btn" data-view="commands" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="m7 8 4 4-4 4"/><line x1="13" x2="17" y1="16" y2="16"/></svg>
+      <span>Commands</span>
+    </button>
+    <button class="bnav-btn" data-view="lab" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+      <span>Lab</span>
+    </button>
+    <button class="bnav-btn" data-view="guide" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+      <span>Guide</span>
+    </button>
+    <button class="bnav-btn" data-view="saved" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
+      <span>Saved</span>
+    </button>
+  </nav>
+
+  <!-- Centered Command Detail Modal -->
+  <div class="drawer-backdrop hidden" id="drawerBackdrop" aria-hidden="true">
+    <aside class="command-drawer" id="commandDrawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+      <div class="drawer-header">
+        <div class="drawer-title-group">
+          <div class="drawer-badges" id="drawerBadges"></div>
+          <h2 id="drawerTitle"></h2>
+        </div>
+        <div class="drawer-header-actions">
+          <button class="icon-btn" id="drawerShareBtn" type="button" aria-label="Copy deep link" title="Copy direct link to command">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+          </button>
+          <button class="icon-btn" id="drawerBookmarkBtn" type="button" aria-label="Bookmark command" title="Bookmark">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
+          </button>
+          <button class="icon-btn" id="drawerCloseBtn" type="button" aria-label="Close details">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="drawer-body" id="drawerBody"></div>
+
+      <div class="drawer-footer">
+        <button class="btn btn-secondary btn-sm" id="drawerPrevBtn" type="button">← Prev</button>
+        <button class="btn btn-learned btn-sm" id="drawerLearnedBtn" type="button">Mark Learned</button>
+        <button class="btn btn-secondary btn-sm" id="drawerNextBtn" type="button">Next →</button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Global Command Palette (Ctrl+K) -->
+  <div class="modal-backdrop hidden" id="paletteModal" aria-hidden="true">
+    <div class="palette-card" role="dialog" aria-modal="true" aria-label="Quick command palette">
+      <div class="palette-input-row">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="paletteInput" type="search" placeholder="Jump to any command, Bash/CMD equivalent, recipe, or quiz…" autocomplete="off" spellcheck="false" />
+        <kbd class="kbd-hint">Esc</kbd>
+      </div>
+      <div class="palette-results" id="paletteResults" role="listbox"></div>
+    </div>
+  </div>
+
+  <!-- PWA Install Modal -->
+  <div class="modal-backdrop hidden" id="installModal" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="installModalTitle">
+      <div class="panel-head">
+        <h3 id="installModalTitle">Install PowerShell For All</h3>
+        <button class="icon-btn" id="installModalClose" type="button" aria-label="Close install guide">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <p class="modal-sub">Get full-screen, instant offline access on your phone or computer.</p>
+      <div class="install-steps">
+        <div class="install-step">
+          <span class="step-num">1</span>
+          <div><strong>Android / Chrome / Edge:</strong> Open the browser menu (<code>⋮</code>) and tap <em>Install app</em> or <em>Add to Home screen</em>.</div>
+        </div>
+        <div class="install-step">
+          <span class="step-num">2</span>
+          <div><strong>iPhone / iPad (Safari):</strong> Tap the <em>Share</em> icon, scroll down, and tap <em>Add to Home Screen</em>.</div>
+        </div>
+        <div class="install-step">
+          <span class="step-num">3</span>
+          <div><strong>Desktop:</strong> Click the install icon in the browser address bar to launch in its own app window.</div>
+        </div>
+      </div>
+      <button class="btn btn-primary" id="installModalOk" type="button" style="width:100%; margin-top: 16px;">Got it</button>
+    </div>
+  </div>
+
+  <!-- Update Available Banner -->
+  <div class="update-banner hidden" id="updateBanner" role="status">
+    <span>A newer version is ready.</span>
+    <button class="btn btn-primary btn-sm" id="updateReloadBtn" type="button">Refresh</button>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script src="/js/terminal.js?v=__ASSET_VERSION__"></script>
+  <script src="/js/app.js?v=__ASSET_VERSION__"></script>
+</body>
+</html>

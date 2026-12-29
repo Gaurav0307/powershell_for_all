@@ -1893,14 +1893,28 @@ table.data-table td code {
 }
 
 @media (min-width: 769px) {
+  .drawer-backdrop {
+    padding: 24px;
+  }
+}
+
+@media (min-width: 600px) and (max-width: 1024px) {
+  .bnav-btn {
+    font-size: 0.76rem;
+    gap: 4px;
+  }
+  .bnav-btn svg {
+    width: 22px;
+    height: 22px;
+  }
+}
+
+/* Keep bottom navigation on mobile & tablet; switch to top nav on desktop */
+@media (min-width: 1025px) {
   body { padding-bottom: 24px; }
   .bottom-nav { display: none; }
   .desktop-nav { display: flex; }
   .update-banner { bottom: 20px; left: auto; right: 20px; }
-
-  .drawer-backdrop {
-    padding: 24px;
-  }
 }
 
 @media (min-width: 980px) {
